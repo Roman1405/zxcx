@@ -170,8 +170,8 @@ function drawMenuScene(){
  const shotsAt=[4.55,7.12,7.55],hitsAt=[4.98,7.55,7.98];
  let heroX,heroFacing=1,heroRun=true,alert=false;
  if(phase<3.5)heroX=-W*.08+W*.78*smooth(phase/3.5);
- else if(phase<11.85){heroX=W*.70;heroRun=false}
- else {heroX=W*.70-W*.94*smooth((phase-11.85)/4.0);heroFacing=-1;heroRun=true;alert=true}
+ else if(phase<9.15){heroX=W*.70;heroRun=false}
+ else {heroX=W*.70-W*.62*smooth((phase-9.15)/2.7);heroFacing=-1;heroRun=true;alert=true}
  const bob=heroRun?Math.sin(menuClock*13)*3*scale:Math.sin(menuClock*2)*.7*scale,run=heroRun?Math.sin(menuClock*13):0;
  function drawCreep(x,y,k,dead=false){
    const z=scale*(.78+(k%4)*.07),r=11*z,walk=Math.sin(menuClock*11+k*.8);
@@ -188,14 +188,15 @@ function drawMenuScene(){
  if(phase>=3.85&&phase<5.55)drawCreep(W*.91-(phase-3.85)*18,ground-8*scale,0,phase>=hitsAt[0]);
  // Second pair: each death is timed to its own shot.
  if(phase>=6.15&&phase<8.75){drawCreep(W*.91-(phase-6.15)*16,ground-8*scale,1,phase>=hitsAt[1]);drawCreep(W*.99-(phase-6.15)*16,ground-8*scale,2,phase>=hitsAt[2])}
- // A dense, continuous crowd streams across the entire screen and keeps repeating.
+ // A 300-creep horde arrives as one long, dense formation from the right.
+ // The hero starts fleeing at the exact moment the first creep becomes visible.
  if(phase>=9.15){
-   const approach=smooth((phase-9.15)/1.8),cols=Math.ceil(W/(25*scale))+3,rows=Math.ceil(H/(25*scale))+3,cell=25*scale;
-   ctx.save();ctx.globalAlpha=Math.min(1,approach*1.6);
-   for(let row=-1;row<rows;row++)for(let col=-1;col<cols;col++){
-     const x=((col*cell-menuClock*78)%(W+cell)+(W+cell))%(W+cell)-cell*.5;
-     const y=row*cell+(col%2)*cell*.45;
-     drawCreep(x,y,Math.abs(row*17+col),false);
+   const age=phase-9.15,cell=15*scale,cols=30,rows=10,travel=age*86;
+   ctx.save();ctx.globalAlpha=Math.min(1,age*2.2);
+   for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
+     const x=W*.96+col*cell-travel;
+     const y=ground-rows*cell*.52+row*cell+(col%2)*cell*.28;
+     if(x>-24&&x<W+24)drawCreep(x,y, row*cols+col,false);
    }
    ctx.restore();
  }
