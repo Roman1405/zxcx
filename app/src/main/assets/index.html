@@ -173,8 +173,8 @@ function drawMenuScene(){
  else if(phase<9.15){heroX=W*.70;heroRun=false}
  else {heroX=W*.70-W*.62*smooth((phase-9.15)/2.7);heroFacing=-1;heroRun=true;alert=true}
  const bob=heroRun?Math.sin(menuClock*13)*3*scale:Math.sin(menuClock*2)*.7*scale,run=heroRun?Math.sin(menuClock*13):0;
- function drawCreep(x,y,k,dead=false){
-   const z=scale*(.78+(k%4)*.07),r=11*z,walk=Math.sin(menuClock*11+k*.8);
+ function drawCreep(x,y,k,dead=false,sizeMul=1){
+   const z=scale*sizeMul*(.78+(k%4)*.07),r=11*z,walk=Math.sin(menuClock*11+k*.8);
    ctx.save();ctx.translate(x,y+Math.sin(menuClock*8+k)*1.5*z);
    if(dead){ctx.globalAlpha=.78;ctx.fillStyle='#302a28';ctx.beginPath();ctx.ellipse(0,0,r*1.35,r*.42,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#e7a65d';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,-r, r*.7,0,Math.PI*2);ctx.stroke();ctx.restore();return}
    ctx.fillStyle=k%3===0?'#725044':k%3===1?'#59654c':'#594b62';
@@ -188,15 +188,22 @@ function drawMenuScene(){
  if(phase>=3.85&&phase<5.55)drawCreep(W*.91-(phase-3.85)*18,ground-8*scale,0,phase>=hitsAt[0]);
  // Second pair: each death is timed to its own shot.
  if(phase>=6.15&&phase<8.75){drawCreep(W*.91-(phase-6.15)*16,ground-8*scale,1,phase>=hitsAt[1]);drawCreep(W*.99-(phase-6.15)*16,ground-8*scale,2,phase>=hitsAt[2])}
- // A 300-creep horde arrives as one long, dense formation from the right.
- // The hero starts fleeing at the exact moment the first creep becomes visible.
+ // Exactly 300 creeps form a huge, elongated pursuing horde.
+ // The front rank appears first; the deeper ranks fill the horizon behind it.
+ // The hero turns and runs as soon as that first rank enters the scene.
  if(phase>=9.15){
-   const age=phase-9.15,cell=15*scale,cols=30,rows=10,travel=age*86;
-   ctx.save();ctx.globalAlpha=Math.min(1,age*2.2);
-   for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
-     const x=W*.96+col*cell-travel;
-     const y=ground-rows*cell*.52+row*cell+(col%2)*cell*.28;
-     if(x>-24&&x<W+24)drawCreep(x,y, row*cols+col,false);
+   const age=phase-9.15,cols=30,rows=10,travel=age*112,spacing=17*scale;
+   ctx.save();ctx.globalAlpha=Math.min(1,age*3.5);
+   for(let row=rows-1;row>=0;row--){
+     const depth=row/(rows-1),size=.38+depth*.72;
+     const rowY=ground-22*scale-depth*H*.31;
+     const rowOffset=row*spacing*.58;
+     for(let col=0;col<cols;col++){
+       const stagger=(col%2)*spacing*.34;
+       const x=W*.985+col*spacing-rowOffset-travel-stagger;
+       const y=rowY+stagger*.35;
+       if(x>-30&&x<W+30)drawCreep(x,y,row*cols+col,false,size);
+     }
    }
    ctx.restore();
  }
