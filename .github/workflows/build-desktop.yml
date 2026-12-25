@@ -1,6 +1,10 @@
 name: Build DOTA FARM Windows EXE
 
 on:
+  push:
+    paths:
+      - 'app/src/main/assets/index.html'
+      - '.github/workflows/build-desktop.yml'
   workflow_dispatch:
 
 permissions:
