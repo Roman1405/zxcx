@@ -1,0 +1,38 @@
+{
+  "name": "dota-farm-desktop",
+  "version": "1.0.0",
+  "description": "DOTA FARM desktop game",
+  "main": "desktop/main.cjs",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "35.1.5",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "com.ofstars.dotafarm.desktop",
+    "productName": "DOTA FARM",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "desktop/**/*",
+      "app/src/main/assets/index.html",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "DOTA-FARM.${ext}"
+    },
+    "portable": {
+      "artifactName": "DOTA-FARM.${ext}"
+    }
+  }
+}
