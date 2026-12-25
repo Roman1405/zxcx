@@ -29,3 +29,5 @@ jobs:
           path: release/DOTA-FARM.exe
           if-no-files-found: error
           retention-days: 14
+
+# Rebuild with the latest game assets and collision system.
