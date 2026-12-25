@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#32104f"/><stop offset=".52" stop-color="#100b20"/><stop offset="1" stop-color="#050710"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#fa284b" stop-opacity=".85"/><stop offset="1" stop-color="#fa284b" stop-opacity="0"/></radialGradient>
+ <linearGradient id="steel" x2="0.8" y2="1"><stop stop-color="#f2e7ff"/><stop offset=".45" stop-color="#8f8aa9"/><stop offset="1" stop-color="#302a48"/></linearGradient>
+ <linearGradient id="red" x2="0" y2="1"><stop stop-color="#ff4d62"/><stop offset="1" stop-color="#9d071d"/></linearGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<rect width="512" height="512" rx="100" fill="url(#bg)"/>
+<circle cx="258" cy="210" r="220" fill="url(#glow)"/>
+<path d="M65 70 L447 70 L447 442 L65 442Z" fill="none" stroke="#a64cff" stroke-opacity=".55" stroke-width="5"/>
+<path d="M75 340 L155 175 L256 105 L357 175 L437 340 L350 388 L162 388Z" fill="#060611" opacity=".8" filter="url(#shadow)"/>
+<!-- stylized masked arena warrior -->
+<path d="M143 218 Q151 120 256 90 Q361 120 369 218 L344 326 Q309 383 256 398 Q203 383 168 326Z" fill="#171528" stroke="#e2c7ff" stroke-width="8"/>
+<path d="M159 215 Q174 137 256 117 Q338 137 353 215 L315 279 L256 302 L197 279Z" fill="url(#steel)" stroke="#4a3c66" stroke-width="7"/>
+<path d="M192 202 L250 224 L222 292 L174 254Z" fill="#11101c"/>
+<path d="M320 202 L262 224 L290 292 L338 254Z" fill="#11101c"/>
+<path d="M245 210 L267 210 L286 322 L256 365 L226 322Z" fill="#171324" stroke="#d8c8ed" stroke-width="5"/>
+<path d="M197 236 L238 250 L218 264 L185 257Z M315 236 L274 250 L294 264 L327 257Z" fill="#ff263e"/>
+<path d="M256 125 L256 55 L279 100 L256 125 L233 100Z" fill="#b9a2d8"/>
+<!-- Dota-inspired angular sigil -->
+<path d="M170 63 L342 63 L342 130 L296 130 L296 103 L214 103 L214 155 L170 155Z" fill="url(#red)" stroke="#ff7183" stroke-width="4"/>
+<path d="M170 63 L214 103 L214 155 L170 155Z" fill="#ff5268"/>
+<text x="256" y="443" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="59" font-weight="900" letter-spacing="-2" fill="#fff2ff" stroke="#3b183e" stroke-width="3" paint-order="stroke">DOTA</text>
+<text x="256" y="493" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="52" font-weight="900" letter-spacing="3" fill="#ff334e">FARM</text>
+</svg>
