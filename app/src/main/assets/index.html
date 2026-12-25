@@ -33,6 +33,44 @@ button{pointer-events:auto;border:1px solid #b98e4c;background:linear-gradient(1
 @media (pointer:coarse){#joystick,#attack,#skillcd{display:block!important;visibility:visible!important;opacity:1!important}#joystick{width:116px;height:116px;bottom:max(18px,env(safe-area-inset-bottom));left:max(14px,env(safe-area-inset-left))}#stick{width:50px;height:50px;margin:-25px}#attack{width:72px;height:72px;bottom:max(22px,env(safe-area-inset-bottom))}}
 @media(max-width:650px){#start.overlay{padding:5px;background:rgba(3,8,12,.12);backdrop-filter:none}#start .modal{width:min(350px,76vw);max-height:72dvh;padding:9px 10px;border-radius:12px;background:linear-gradient(145deg,rgba(13,22,30,.56),rgba(7,12,19,.48));border-color:rgba(226,185,104,.32);box-shadow:0 6px 22px #0005;backdrop-filter:blur(2px)}#start .modal h1{font-size:clamp(20px,5.5vw,27px);letter-spacing:1px;margin-bottom:3px}#start .modal p{font-size:10px;line-height:1.25;margin:4px 0}.menu-actions{max-height:54dvh;gap:5px;margin:7px auto 0;padding:0 2px}.menu-actions button{font-size:9px;padding:7px 7px;letter-spacing:.2px;border-radius:7px}#loading.overlay{padding:10px;background:#05090d55}#loading .modal{width:min(430px,88vw);padding:12px 13px}#loading .load-scene{height:clamp(105px,19vh,155px);margin:9px 0}#loading .modal h1{font-size:clamp(24px,7vw,36px)}}
 @media(max-height:700px) and (pointer:coarse){#start .modal{max-height:88dvh;padding:9px 11px}.menu-actions{max-height:39dvh;gap:5px;margin-top:8px}.menu-actions button{padding:8px}.load-scene{height:100px}}
+
+/* HUD layout revision: counters left, health/XP right, centered mobile pause. */
+.stats{position:absolute!important;left:12px!important;right:auto!important;top:12px!important;transform:none!important;margin:0!important;justify-content:flex-start!important}
+.top .bars{position:absolute!important;right:12px!important;top:12px!important;margin:0!important}
+@media(max-width:650px){
+  .top{padding:0!important}
+  .stats{left:7px!important;top:7px!important;width:calc(52vw - 10px)!important;max-width:calc(52vw - 10px)!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px!important;padding:6px!important}
+  .stat{min-width:0!important;padding:1px 2px}
+  .stat b{font-size:13px!important;line-height:1.05}
+  .stat small{font-size:7px!important;letter-spacing:.5px}
+  .top .bars{right:7px!important;left:auto!important;top:7px!important;width:calc(43vw - 8px)!important;padding:7px!important}
+  .top .bars small{font-size:8px;line-height:1.15}
+  .top .bars .barline{height:7px;margin-top:3px}
+  #radar{top:92px!important;left:7px!important}
+  #pauseBtn{left:50%!important;right:auto!important;top:50%!important;transform:translate(-50%,-50%)!important;z-index:32!important;padding:11px 16px!important;font-size:12px!important}
+  #pauseBtn:active{transform:translate(-50%,-50%) scale(.96)!important}
+  /* A compact, translucent menu keeps the animated arena visible around it. */
+  #start.overlay{inset:0!important;width:100vw!important;height:100dvh!important;padding:8px!important;background:rgba(2,7,11,.10)!important;align-items:center!important;justify-content:center!important}
+  #start .modal{width:min(290px,74vw)!important;max-height:62dvh!important;padding:7px 9px!important;gap:4px!important;border-radius:11px!important;background:linear-gradient(145deg,rgba(13,22,30,.50),rgba(7,12,19,.40))!important;border-color:rgba(226,185,104,.28)!important;box-shadow:0 5px 16px #0004!important;backdrop-filter:blur(2px)!important}
+  #start .modal>div:first-child{font-size:8px!important;letter-spacing:2px!important}
+  #start .modal h1{font-size:clamp(18px,4.8vw,23px)!important;letter-spacing:1px!important;margin:0 0 2px!important}
+  #start .modal p{font-size:9px!important;line-height:1.2!important;margin:2px 0!important}
+  #start .menu-actions{width:100%!important;max-height:47dvh!important;gap:4px!important;margin:4px auto 0!important;padding:0!important;overflow-y:auto}
+  #start .menu-actions button{font-size:8px!important;font-weight:700!important;padding:6px 5px!important;letter-spacing:0!important;border-radius:6px!important;min-height:29px}
+  /* Loading is a true edge-to-edge screen on phones, not a small centered card. */
+  #loading.overlay{inset:0!important;width:100vw!important;height:100dvh!important;min-height:100dvh!important;padding:0!important;display:flex;align-items:stretch!important;justify-content:stretch!important;overflow:hidden!important;background:#05090d!important}
+  #loading .modal{width:100vw!important;height:100dvh!important;max-height:none!important;min-height:100dvh!important;border:0!important;border-radius:0!important;padding:max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom))!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:stretch!important;overflow:hidden!important}
+  #loading .load-scene{width:100%!important;flex:1 1 auto!important;min-height:180px!important;height:auto!important;max-height:none!important;margin:12px 0!important;border-radius:0!important}
+  #loading .modal h1{font-size:clamp(30px,9vw,48px)!important}
+  #loading .modal>div[style*="justify-content:space-between"]{width:min(100%,420px);margin:12px auto 5px!important}
+  #loading .modal>div[style*="height:9px"]{width:min(100%,420px);max-width:none!important}
+}
+@media(max-height:700px) and (pointer:coarse){
+  #start .modal{max-height:68dvh!important}
+  #start .menu-actions{max-height:50dvh!important}
+  #loading .load-scene{min-height:120px!important}
+}
+
 </style></head>
 <body>
 <canvas id="game"></canvas>
